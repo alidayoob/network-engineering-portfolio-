@@ -1,8 +1,7 @@
-```
 DSW1#show running-config 
 Building configuration...
 
-Current configuration : 5324 bytes
+Current configuration : 5351 bytes
 !
 version 16.3.2
 service timestamps log datetime msec
@@ -214,6 +213,7 @@ interface Vlan90
  mac-address 0001.97c8.2508
  ip address 10.0.1.131 255.255.255.240
  ip helper-address 10.0.1.98
+ ip access-group Guest_Isolation in
  standby 90 ip 10.0.1.129
  standby 90 priority 110
  standby 90 preempt
@@ -245,20 +245,20 @@ router ospf 1
  network 10.0.2.32 0.0.0.3 area 0
  network 10.0.2.24 0.0.0.3 area 0
  network 10.0.1.0 0.0.0.255 area 0
+ network 5.5.5.5 0.0.0.0 area 0
 !
 ip classless
 !
 ip flow-export version 9
 !
 !
-ip access-list extended GUEST_ISOLATION
- permit udp any host 10.0.1.98 eq bootps
- permit udp any any eq bootps
- deny ip any 10.0.0.0 0.0.255.255
- permit ip any any
 ip access-list extended MGMT_ACCESS_ONLY
  permit tcp 10.0.1.144 0.0.0.15 any eq 22
  deny tcp any any eq 22
+ permit ip any any
+ip access-list extended Guest_Isolation
+ permit udp any any eq bootps
+ deny ip any 10.0.0.0 0.0.255.255
  permit ip any any
 !
 banner motd ^C
@@ -287,5 +287,4 @@ ntp server 10.0.2.5
 end
 
 
-DSW1#
-```
+DSW1
